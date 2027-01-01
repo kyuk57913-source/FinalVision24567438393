@@ -1416,3 +1416,6 @@ html[data-theme="vision"] main {
 
 #fontSeg{display:flex!important}#fontSeg>button{flex:1 1 100%!important;max-width:none!important}
 #fontSeg::before,#fontSeg::after{display:none!important}
+
+/* header stays a solid bar stuck to the top while scrolling */
+html.v1-scrolled[data-theme="vision"][data-theme="vision"][data-vt] header.site{top:0!important;background:var(--bg)!important;border-color:transparent!important;pointer-events:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
