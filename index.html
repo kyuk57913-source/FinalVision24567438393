@@ -576,6 +576,7 @@ html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image')); i.src = src; });
 
   const cssCache = new Map();
+  const sheets = new Map();
   function snapCss(text) {
     const used = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')));
     const key = [...used].sort().join() + '|' + text;
@@ -589,7 +590,6 @@ html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
     return out;
   }
   async function capture() {
-    const T = [performance.now()];
     const W = window.innerWidth, H = window.innerHeight, root = document.documentElement;
     const copy = root.cloneNode(true);
     const live = [root, ...root.querySelectorAll('*')], twin = [copy, ...copy.querySelectorAll('*')];
@@ -611,6 +611,18 @@ html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
         });
       }
     }
+    /* linked stylesheets (main.css, fonts.css) must travel inside the picture */
+    const linksLive = [...document.querySelectorAll('link[rel="stylesheet"]')], linksCopy = [...copy.querySelectorAll('link[rel="stylesheet"]')];
+    for (let i = 0; i < linksLive.length; i++) {
+      const href = linksLive[i].href;
+      let text = sheets.get(href);
+      if (!text) {
+        try { const res = await fetch(href); if (res.ok) text = await res.text(); } catch (e) {}
+        if (!text) text = [...linksLive[i].sheet.cssRules].map(r => r.cssText).join('\n');
+        sheets.set(href, text);
+      }
+      const st = document.createElement('style'); st.textContent = text; linksCopy[i].replaceWith(st);
+    }
     copy.querySelectorAll('script,noscript,link,#splash,#snapBusy,#snapView,.toast,#toast').forEach(n => n.remove());
     copy.querySelectorAll('.pre,.go').forEach(n => n.classList.remove('pre', 'go'));
     const me = copy.querySelector('#snapBtn'); if (me) me.style.visibility = 'hidden';
@@ -629,19 +641,15 @@ html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
     const bg = [document.body, root].map(e => getComputedStyle(e).backgroundColor).find(c => c && c !== 'rgba(0, 0, 0, 0)') || '#000';
     const html = new XMLSerializer().serializeToString(copy).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + html + '</foreignObject></svg>';
-    T.push(performance.now());
     const img = await load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
     const cv = document.createElement('canvas'); cv.width = OUT_W; cv.height = Math.round(H * OUT_W / W);
     const ctx = cv.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
     const paint = () => { ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); };
     paint(); await new Promise(r => setTimeout(r, 60)); paint(); /* second pass: embedded fonts are ready */
-    T.push(performance.now());
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     cv.width = cv.height = 1;
     if (!blob) throw new Error('export');
-    T.push(performance.now());
-    blob.times = [1, 2, 3].map(i => ((T[i] - T[i - 1]) / 1000).toFixed(2));
     return blob;
   }
 
@@ -651,7 +659,6 @@ html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
     const view = document.createElement('div'); view.id = 'snapView';
     view.innerHTML = '<img alt="Screenshot"><p>If Save does nothing, press and hold the picture to save it.</p><div><button type="button" data-k="save">Save</button><button type="button" class="sec" data-k="share">Share</button><button type="button" class="sec" data-k="close">Close</button></div>';
     view.querySelector('img').src = url;
-    if (blob.times) view.querySelector('p').textContent += ' [copy ' + blob.times[0] + 's · draw ' + blob.times[1] + 's · PNG ' + blob.times[2] + 's]';
     const canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
     if (!canShare) view.querySelector('[data-k="share"]').remove();
     view.addEventListener('click', async e => {

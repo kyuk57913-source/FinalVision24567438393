@@ -1,5 +1,5 @@
 /* Service worker — offline app-shell cache (GitHub Pages safe, relative paths) */
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE = 'app-shell-' + VERSION;
 
 const SHELL = [
