@@ -1,0 +1,12 @@
+/* Retained premium details without the Vestra dashboard redesign. */
+:root{--vision-ease:cubic-bezier(.22,.8,.24,1)}
+/* Premium chart presentation only; original dashboard layout, colors and cards remain intact. */
+.dchart text{font-family:Inter,system-ui,sans-serif!important;font-size:10px!important}
+.dchart .dl{stroke-width:2.35;filter:drop-shadow(0 2px 4px rgba(100,190,150,.12))}
+.dtip,.ddate{border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+/* Typography refinement without replacing the original visual theme. */
+html[data-theme="vision"] h1,html[data-theme="vision"] h2{letter-spacing:-.018em}
+html[data-theme="vision"] :is(.panel,.hero,.goal,.livewrap,.thcard){transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s var(--vision-ease)}
+html[data-theme="vision"] :is(.btn,.chip,.seg button,.dtabs button,.round){transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s var(--vision-ease),box-shadow .18s ease}
+html[data-theme="vision"] :is(.btn,.chip,.seg button,.dtabs button):active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){html[data-theme="vision"] *,html[data-theme="vision"] *::before,html[data-theme="vision"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

@@ -416,14 +416,14 @@ function liveHtml() {
 function renderJournal() {
   $('live').innerHTML = liveHtml();
   const tr = visible(), st = stats(tr);
-  const CR = [['7', '1W'], ['30', '1M'], ['90', '3M'], ['365', '1Y'], ['all', 'All']];
-  const crv = SET.chartRange || 'all', crow = CR.find(x => x[0] === crv) || CR[4], cn = crow[0] === 'all' ? 0 : +crow[0], cfrom = cn ? addDays(today(), -(cn - 1)) : '';
+  const CR = [['1', '1D'], ['7', '1W'], ['30', '1M'], ['90', '3M'], ['365', '1Y'], ['all', 'All']];
+  const crv = SET.chartRange || 'all', crow = CR.find(x => x[0] === crv) || CR[CR.length - 1], cn = crow[0] === 'all' ? 0 : +crow[0], cfrom = cn ? addDays(today(), -(cn - 1)) : '';
   const D = tr.filter(t => !cfrom || t.date >= cfrom), dst = stats(tr);
   const cbar = tr.length ? `<div class="crange" role="group" aria-label="Chart range">${CR.map(x => `<button type="button" data-act="crange" data-v="${x[0]}" aria-pressed="${x[0] === crow[0]}">${x[1]}</button>`).join('')}</div>` : '';
   $('hero').innerHTML = `${eyeBtn()}<div class="big ${cls(dst.net)}">${dcm(dst.net).replace('+', '')}</div>
     <div class="subrow"><div class="sub">${tr.length ? tr.length + ' trade' + (tr.length === 1 ? '' : 's') + ' \u00b7 all time' + (S.symbol === 'ALL' ? '' : ' \u00b7 ' + esc(S.symbol)) : 'No trades yet'}</div>${D.length && !MASK ? (() => { const pn = sum(D.map(t => t.pnl)); return `<span class="hpill ${cls(pn)}">${dcm(pn)}</span>`; })() : ''}</div>
     ${D.length ? '<div class="dchart" id="jchart"></div>' : (tr.length ? '<p class="empty">No trades in this period.</p>' : '')}${cbar}`;
-  if (D.length) dashChart(D, 'jchart', 'j');
+  if (D.length) dashChart(D, 'jchart', 'j', cn === 1);
   const rv = tr.length ? ringVals(tr, st) : [], rgAnim = tr.length && !S.rgDrawn; if (tr.length) S.rgDrawn = true;
   $('stats').innerHTML = tr.length ? statTiles([
     ['Win rate', st.winRate == null ? '\u2014' : Math.round(st.winRate * 100) + '%', '', rv[0], 0, 'win'],
@@ -489,7 +489,7 @@ function renderReports() {
       ['Win rate', st.winRate == null ? '\u2014' : Math.round(st.winRate * 100) + '%'],
       ['Profit factor', pfTxt(st)],
       ['Best day', best ? dayLabel(best) + '<br>' + money(dayNet[best]) : '\u2014', best && dayNet[best] > 0 ? 'win' : ''],
-      ['Worst day', worst ? dayLabel(worst) + '<br>' + money(dayNet[worst]) : '\u2014', worst && dayNet[worst] < 0 ? 'loss' : ''],
+      ['Worst day', days.length > 1 && worst ? dayLabel(worst) + '<br>' + money(dayNet[worst]) : '\u2014', days.length > 1 && worst && dayNet[worst] < 0 ? 'loss' : ''],
       ['Average planned R:R', rrtxt(st.avgRR)],
       ['Average result', rtxt(st.avgR), cls(st.avgR)]
     ]) : ''}</dl>
@@ -2279,10 +2279,16 @@ function drawCard(cv, d, scale = 1, layer = 'all') {
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  /* Photo / video behind the card: theme ink colours get washed out on pictures, so always use white text on a darkened picture */
+  const PIC = !!(BG.cardImg || BG.cardVid || BG.fastFrame);
+  if (PIC) {
+    Object.assign(C, { bg: '#0B0D10', ink: '#FFFFFF', sub: '#F1F4F8', muted: '#E1E6EE', line: 'rgba(255,255,255,.45)', win: '#3DF5A6', winRgb: '61,245,166', loss: '#FF7B89', lossRgb: '255,123,137', blobs: null });
+    C.curve = d.tone < 0 ? C.loss : C.win; C.curveRgb = d.tone < 0 ? C.lossRgb : C.winRgb; C.glow = C.curveRgb;
+  }
   const halo = !!(BG.cardImg || BG.cardVid || C.blobs), hc = lumHex(C.bg) < .4 ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.7)', rawFill = CanvasRenderingContext2D.prototype.fillText.bind(ctx);
   ctx.fillText = (s, x, y) => { if (!halo) return rawFill(s, x, y); ctx.save(); ctx.shadowColor = hc; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2; rawFill(s, x, y); ctx.restore(); };
   try {
-  const LT = CARD.amoled ? C.ink : C.loss;   /* AMOLED dark: loss text stays white like the arrow */
+  const LT = CARD.amoled && !PIC ? C.ink : C.loss;   /* AMOLED dark: loss text stays white like the arrow */
   const tone = v => v > 0 ? C.win : v < 0 ? LT : C.ink;
   const fit = (txt, size, max, FF) => { FF = FF || F; let f = size; ctx.font = FF(f); while (ctx.measureText(txt).width > max && f > 18) { f -= 2; ctx.font = FF(f); } };
   ctx.save(); rrect(ctx, 0, 0, W, H, R); ctx.clip();
@@ -2307,7 +2313,7 @@ function drawCard(cv, d, scale = 1, layer = 'all') {
           if (ff && ff.rot) { ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(ff.rot * Math.PI / 180); ctx.drawImage(im, -ff.cw * sc / 2, -ff.ch * sc / 2, ff.cw * sc, ff.ch * sc); ctx.restore(); }
           else ctx.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih);
         } catch (e) {}
-        ctx.fillStyle = bgShade(bgLvl('card')); ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(0,0,0,' + Math.max(.45, (1 - bgLvl('card') / 50) * .92).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H);
       }
     }
   }
@@ -3052,9 +3058,9 @@ function bucketTrades(D) {
   out[out.length - 1].date = D[D.length - 1].date;
   return out;
 }
-function dashChart(D, elId, p) {
+function dashChart(D, elId, p, perTrade) {
   elId = elId || 'dchart'; p = p || 'd';
-  D = bucketTrades(D);
+  if (!perTrade) D = bucketTrades(D); /* 1D: one bar for each of today's trades */
   const el = $(elId); if (!el || !D.length) return;
   const cum = [0]; D.forEach(t => cum.push(cum[cum.length - 1] + t.pnl));
   const n = cum.length - 1, lo = Math.min(0, ...cum), hi = Math.max(0, ...cum), span = (hi - lo) || 1;

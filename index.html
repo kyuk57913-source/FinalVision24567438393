@@ -10,6 +10,7 @@
 
 <title>Vision</title>
 
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -17,6 +18,50 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="main.css">
 <script src="boot.js"></script>
+<style id="vision-luxury-minimal">
+/* Classic Luxury Minimal: applies to the default look (Emerald Night + Black); other themes stay as they were */
+html[data-vt="pv-emerald"][data-color-mode="black"]{
+  --bg:#0b0d10!important; --surface:#13161c!important; --s2:#1a1e26!important; --s3:#222831!important;
+  --ink:#f2f4f7!important; --muted:#8b93a7!important; --line:#1f2228!important;
+  --win:#34d399!important; --loss:#fb7185!important; --win-rgb:52,211,153!important; --loss-rgb:251,113,133!important;
+  --accent:#a78bfa!important; --hi:#a78bfa!important; --curve:#34d399!important; --tint:167,139,250!important; --tint-soft:95,76,160!important;
+  --btn:#f2f4f7!important; --btn-ink:#0b0d10!important; --sel-bg:#f2f4f7!important; --sel-ink:#0b0d10!important; --sel-line:#f2f4f7!important; --sel-rgb:242,244,247!important;
+  --grad:linear-gradient(135deg,#f2f4f7,#f2f4f7)!important;
+}
+html[data-vt="pv-emerald"][data-color-mode="black"]{
+  body,header.site{background:var(--bg)!important}
+  h1,h2,h3{letter-spacing:-.025em!important;font-weight:650!important}
+  main :is(.card,.thcard,.panel,.hero,.goal,.livewrap,.kv>div,.tl-sum>div){background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.3)!important}
+  main :is(.panel,.kv>div,.thcard,.goal,.livewrap){border-radius:16px!important;padding:14px 16px!important}
+  #s-journal .card.hero{padding-left:12px!important;padding-right:12px!important}
+  main .kv{gap:10px!important}
+  main .panel{margin-bottom:12px!important}
+  :is(.btn.primary,#saveBtn,#fab,.seg button[aria-pressed="true"]){background:var(--sel-bg)!important;color:var(--sel-ink)!important}
+  :is(input:not([type="range"]),textarea,select):focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(167,139,250,.22)!important;outline:none!important}
+  main section:not([hidden]){animation:visionFadeUp .5s cubic-bezier(.22,1,.36,1) backwards}
+}
+@keyframes visionFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html main section{animation:none!important}}
+</style>
+
+<style>/* side menu starts below the header at every display size */
+html[data-theme="vision"] body nav[aria-label="Main"]{padding-top:calc(64px * var(--vision-ui-scale) * var(--vision-ui-scale) + var(--sat) + 12px)!important}</style>
+<style id="vision-range">/* chart range selector: one even, full-width bar that follows each theme's colours */
+/* one divider under the chart instead of two */
+html[data-vt="pv-obsidian"] body #s-journal .card.hero,html[data-vt="pv-porcelain"] body #s-journal .card.hero,html[data-vt="pv-terminal"] body #s-journal .card.hero,html[data-vt="pv-holo"] body #s-journal .card.hero,html[data-vt="pv-lime"] body #s-journal .card.hero,html[data-vt="pv-swiss"] body #s-journal .card.hero,html[data-vt="vision"] body #s-journal .card.hero,html[data-vt="morpho"] body #s-journal .card.hero{border-bottom-color:transparent!important}
+html[data-theme] body #s-journal #hero .crange{display:flex!important;width:100%!important;max-width:none!important;box-sizing:border-box;margin:14px 0 0!important;padding:4px!important;gap:4px!important;border-radius:14px!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme] body #s-journal #hero .crange::before,html[data-theme] body #s-journal #hero .crange::after{display:none!important}
+html[data-theme] body #s-journal #hero .crange>button{flex:1 1 0!important;min-width:0!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;border:0!important;border-radius:10px!important;box-shadow:none!important;background:transparent!important;color:var(--muted)!important;font-weight:600!important}
+html[data-theme] body #s-journal #hero .crange>button[aria-pressed="true"]{background:var(--sel-bg,var(--accent))!important;color:var(--sel-ink,var(--bg))!important;font-weight:700!important}
+</style>
+<style id="vision-menu-smooth">/* side menu: move only what the GPU can move cheaply, and fade the shade with it */
+html[data-vt^="pv-"] nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)}
+html[data-theme="vision"] body nav[aria-label="Main"]{will-change:transform;backface-visibility:hidden;box-shadow:4px 0 16px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .3s}
+html.menu[data-theme="vision"] body nav[aria-label="Main"]{transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
+html[data-theme="vision"]::after{content:"";position:fixed;inset:0;z-index:8;background:rgba(3,8,18,.5);opacity:0;pointer-events:none;transition:opacity .3s cubic-bezier(.32,.72,0,1)}
+html.menu[data-theme="vision"]::after{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){html[data-theme="vision"] body nav[aria-label="Main"],html[data-theme="vision"]::after{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="spacebg" aria-hidden="true"><span class="bh" style="--s:112px;left:72vw;top:11vh"><b></b><i></i></span></div>
@@ -104,6 +149,16 @@
 <svg aria-hidden="true" class="v1-theme-chevron" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg>
 </button>
 </div>
+    
+    <div class="panel" id="displaySizePanel" style="margin-top:14px">
+      <h2 style="margin-top:0">Display size</h2>
+      <p>Adjust the app interface size. This applies across every theme and is saved on this device.</p>
+      <div class="fld" style="gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span>Interface scale</span><strong id="displayScaleValue">88%</strong></div>
+        <input id="displayScale" aria-label="App display size" type="range" min="75" max="110" step="1" value="88" style="width:100%">
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span>Smaller</span><span>Default · Tablet-like</span><span>Larger</span></div>
+        <div class="btns"><button class="btn" type="button" id="displayScaleReset">Reset default</button></div>
+      </div>
     <div class="panel" id="fontPanel">
 <h2 style="margin-top:0">Font</h2>
 <p>Choose a font for the app and P&amp;L cards.</p>
@@ -471,5 +526,225 @@
 <script src="extras.js"></script>
 <script src="tradelog.js"></script>
 <script src="ui-fx.js"></script>
+<script>
+(() => {
+  const KEY = 'vision-display-scale';
+  const DEFAULT = 88;
+  const root = document.documentElement;
+  const slider = document.getElementById('displayScale');
+  const value = document.getElementById('displayScaleValue');
+  const reset = document.getElementById('displayScaleReset');
+  if (!slider || !value || !reset) return;
+  const clamp = n => Math.max(75, Math.min(110, Number(n) || DEFAULT));
+  function apply(n, save=true) {
+    n = clamp(n);
+    root.style.setProperty('--vision-ui-scale', (n / 100).toFixed(2));
+    slider.value = String(n);
+    value.textContent = n + '%';
+    if (save) { try { localStorage.setItem(KEY, String(n)); } catch (_) {} }
+  }
+  let initial = DEFAULT;
+  try { const saved = localStorage.getItem(KEY); if (saved !== null) initial = clamp(saved); } catch (_) {}
+  apply(initial, false);
+  slider.addEventListener('input', () => apply(slider.value));
+  reset.addEventListener('click', () => apply(DEFAULT));
+})();
+</script>
+<style id="vision-snap">
+#snapBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#snapBtn:disabled{opacity:.4}
+#snapBusy{position:fixed;left:50%;bottom:calc(var(--sab,0px) + 28px);transform:translateX(-50%);z-index:121;padding:11px 18px;border-radius:999px;background:#fff;color:#0b0d10;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
+#snapView{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;gap:12px;padding:calc(var(--sat,0px) + 16px) 16px 16px;background:rgba(0,0,0,.92)}
+#snapView img{flex:1;min-height:0;width:100%;object-fit:contain}
+#snapView p{margin:0;text-align:center;font-size:12px;color:#c9ced6}
+#snapView div{display:flex;gap:10px}
+#snapView button{flex:1;height:46px;border:0;border-radius:12px;font:600 14px/1 inherit;background:#fff;color:#0b0d10}
+#snapView button.sec{background:#262a31;color:#fff}
+</style>
+<script>
+(() => {
+  /* Screenshot of what is on screen now, saved 1440px wide (2K) */
+  const OUT_W = 1440;
+  const topr = document.querySelector('.topr'), ac = document.getElementById('acBtn');
+  if (!topr || !ac) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'snapBtn'; btn.className = 'round'; btn.setAttribute('aria-label', 'Save screenshot');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8V6a2.5 2.5 0 0 1 2.5-2.5h2M16 3.5h2A2.5 2.5 0 0 1 20.5 6v2M20.5 16v2a2.5 2.5 0 0 1-2.5 2.5h-2M8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2"/><path d="M12 7.6 16.4 12 12 16.4 7.6 12z"/></svg>';
+  topr.insertBefore(btn, ac);
+
+  const asDataURL = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image')); i.src = src; });
+
+  const cssCache = new Map();
+  function snapCss(text) {
+    const used = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')));
+    const key = [...used].sort().join() + '|' + text;
+    let out = cssCache.get(key);
+    if (out === undefined) {
+      out = text.replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/@font-face\s*\{[^}]*\}/g, block => { const m = block.match(/font-family\s*:\s*["']?([^;"']+)/); return !m || !used.size || used.has(m[1].trim()) ? block : ''; })
+        .replace(/:root/g, ':is(html,.snap-root)'); /* same weight as :root */
+      cssCache.set(key, out);
+    }
+    return out;
+  }
+  async function capture() {
+    const T = [performance.now()];
+    const W = window.innerWidth, H = window.innerHeight, root = document.documentElement;
+    const copy = root.cloneNode(true);
+    const live = [root, ...root.querySelectorAll('*')], twin = [copy, ...copy.querySelectorAll('*')];
+    for (let i = 0; i < live.length; i++) {
+      const a = live[i], b = twin[i];
+      if (a.tagName === 'CANVAS' && a.width && a.height) {
+        try { const im = document.createElement('img'); [...b.attributes].forEach(x => im.setAttribute(x.name, x.value)); im.setAttribute('src', a.toDataURL()); const cs = getComputedStyle(a); im.style.width = cs.width; im.style.height = cs.height; b.replaceWith(im); } catch (e) {}
+      } else if (a.tagName === 'INPUT') {
+        if (a.type === 'password') b.removeAttribute('value'); else b.setAttribute('value', a.value);
+        if (a.checked) b.setAttribute('checked', '');
+      } else if (a.tagName === 'TEXTAREA') b.textContent = a.value;
+      /* keep the scroll position of anything that has been scrolled (page, menu, chart) */
+      if (a !== root && (a.scrollTop || a.scrollLeft)) {
+        [...a.children].forEach((child, k) => {
+          const cs = getComputedStyle(child), to = b.children[k];
+          if (!to || cs.position === 'fixed' || cs.position === 'absolute') return;
+          const z = parseFloat(cs.zoom) || 1;
+          to.style.position = 'relative'; to.style.top = (-a.scrollTop / z) + 'px'; to.style.left = (-a.scrollLeft / z) + 'px';
+        });
+      }
+    }
+    copy.querySelectorAll('script,noscript,link,#splash,#snapBusy,#snapView,.toast,#toast').forEach(n => n.remove());
+    copy.querySelectorAll('.pre,.go').forEach(n => n.classList.remove('pre', 'go'));
+    const me = copy.querySelector('#snapBtn'); if (me) me.style.visibility = 'hidden';
+    /* pictures the user picked can be blob: links, which a snapshot cannot read */
+    for (const n of copy.querySelectorAll('img[src^="blob:"]')) { try { n.setAttribute('src', await asDataURL(await (await fetch(n.getAttribute('src'))).blob())); } catch (e) { n.remove(); } }
+    for (const n of copy.querySelectorAll('[style*="blob:"]')) {
+      let css = n.getAttribute('style');
+      for (const u of css.match(/blob:[^"')]+/g) || []) { try { css = css.split(u).join(await asDataURL(await (await fetch(u)).blob())); } catch (e) {} }
+      n.setAttribute('style', css);
+    }
+    copy.querySelectorAll('style').forEach(s => { s.textContent = snapCss(s.textContent); });
+    const still = document.createElement('style');
+    still.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}::-webkit-scrollbar{display:none}';
+    (copy.querySelector('head') || copy).appendChild(still);
+    copy.style.width = W + 'px'; copy.style.height = H + 'px'; copy.style.overflow = 'hidden'; copy.style.display = 'block';
+    const bg = [document.body, root].map(e => getComputedStyle(e).backgroundColor).find(c => c && c !== 'rgba(0, 0, 0, 0)') || '#000';
+    const html = new XMLSerializer().serializeToString(copy).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + html + '</foreignObject></svg>';
+    T.push(performance.now());
+    const img = await load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+    const cv = document.createElement('canvas'); cv.width = OUT_W; cv.height = Math.round(H * OUT_W / W);
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    const paint = () => { ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); };
+    paint(); await new Promise(r => setTimeout(r, 60)); paint(); /* second pass: embedded fonts are ready */
+    T.push(performance.now());
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    cv.width = cv.height = 1;
+    if (!blob) throw new Error('export');
+    T.push(performance.now());
+    blob.times = [1, 2, 3].map(i => ((T[i] - T[i - 1]) / 1000).toFixed(2));
+    return blob;
+  }
+
+  async function show(blob) {
+    const name = 'vision-' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '.png';
+    const url = await asDataURL(blob), file = new File([blob], name, { type: 'image/png' });
+    const view = document.createElement('div'); view.id = 'snapView';
+    view.innerHTML = '<img alt="Screenshot"><p>If Save does nothing, press and hold the picture to save it.</p><div><button type="button" data-k="save">Save</button><button type="button" class="sec" data-k="share">Share</button><button type="button" class="sec" data-k="close">Close</button></div>';
+    view.querySelector('img').src = url;
+    if (blob.times) view.querySelector('p').textContent += ' [copy ' + blob.times[0] + 's · draw ' + blob.times[1] + 's · PNG ' + blob.times[2] + 's]';
+    const canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    if (!canShare) view.querySelector('[data-k="share"]').remove();
+    view.addEventListener('click', async e => {
+      e.stopPropagation();
+      const k = e.target.dataset && e.target.dataset.k;
+      if (k === 'close') view.remove();
+      else if (k === 'save') { const a = document.createElement('a'); a.href = url; a.download = name; view.appendChild(a); a.click(); a.remove(); }
+      else if (k === 'share') { try { await navigator.share({ files: [file], title: name }); } catch (_) {} }
+    });
+    document.body.appendChild(view);
+  }
+
+  btn.addEventListener('click', async e => {
+    e.stopPropagation();
+    if (btn.disabled) return;
+    btn.disabled = true;
+    const busy = document.createElement('div'); busy.id = 'snapBusy'; busy.textContent = 'Capturing\u2026';
+    document.body.appendChild(busy);
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); /* let the label appear first */
+    try { await show(await capture()); }
+    catch (err) { console.warn(err); if (typeof toast === 'function') toast('Screenshot failed on this browser. Use your phone screenshot instead.'); }
+    finally { busy.remove(); btn.disabled = false; }
+  });
+})();
+</script>
+<style id="vision-accent">
+html[data-theme="vision"] header.site .logo{cursor:pointer;pointer-events:auto!important}
+html[data-vt="pv-lime"][data-color-mode="white"] body #stats .st dd:not(.win):not(.loss){color:var(--ink)!important}
+#acPick{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+#acPick>div{width:min(100%,460px);box-sizing:border-box;padding:18px 18px calc(18px + var(--sab,0px));border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#acPick h2{margin:0 0 14px;font-size:18px}
+#acPick .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;justify-items:center}
+#acPick .sw button,#acPick .sw label{width:40px;height:40px;box-sizing:border-box;padding:0;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+#acPick .sw [aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--surface)}
+#acPick label{position:relative;overflow:hidden;background:conic-gradient(#f43f5e,#f59e0b,#22c55e,#06b6d4,#3b82f6,#a855f7,#f43f5e)}
+#acPick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#acPick .row{display:flex;gap:10px;margin-top:16px}
+#acPick .row button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 inherit}
+</style>
+<script>
+(() => {
+  /* Tap the square beside "Vision" to pick the app colour. Profit green and loss red are left alone. */
+  const KEY = 'vision-accent', root = document.documentElement, logo = document.querySelector('header.site .logo');
+  if (!logo) return;
+  const SW = ['#22C55E', '#14B8A6', '#06B6D4', '#3B82F6', '#6366F1', '#8B5CF6', '#EC4899', '#F43F5E', '#F97316', '#F59E0B', '#C8A96A'];
+  const valid = c => /^#[0-9a-f]{6}$/i.test(c || '');
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const hex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const lum = h => { const c = rgb(h).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+  const tag = document.createElement('style'); tag.id = 'vision-accent-live'; document.head.appendChild(tag);
+  let color = '';
+  try { const c = localStorage.getItem(KEY); if (valid(c)) color = c; } catch (_) {}
+
+  function paint() {
+    if (!color) { tag.textContent = ''; return; }
+    const light = root.getAttribute('data-color-mode') === 'white', bg = light ? '#FFFFFF' : '#0E0F12';
+    /* text and icons in the colour must stay readable on this background */
+    let text = color; for (let t = .1; ratio(text, bg) < 3 && t <= 1; t += .1) text = mix(color, light ? '#000000' : '#FFFFFF', t);
+    const on = ratio(color, '#FFFFFF') >= ratio(color, '#0B0D10') ? '#FFFFFF' : '#0B0D10';
+    const v = { accent: text, hi: text, btn: color, 'btn-ink': on, 'sel-bg': color, 'sel-ink': on, 'sel-line': color, 'sel-rgb': rgb(color).join(','), tint: rgb(color).join(','), 'tint-soft': rgb(mix(color, '#000000', .35)).join(','), grad: 'linear-gradient(135deg,' + color + ',' + mix(color, '#FFFFFF', .18) + ')', conic: color };
+    tag.textContent = 'html[data-theme]:not(#a):not(#b):not(#c){' + Object.keys(v).map(k => '--' + k + ':' + v[k] + '!important').join(';') + '}'
+      + 'html[data-theme]:not(#a):not(#b):not(#c) .site .lt::before{background:var(--grad)!important}'
+      + 'html[data-theme]:not(#a):not(#b):not(#c) :is(.seg button[aria-pressed="true"],.crange button[aria-pressed="true"],.drange button[aria-pressed="true"],.tl-tabs button[aria-pressed="true"],nav button[aria-current="page"],.btn.primary,#fab,#saveBtn){background:var(--sel-bg)!important;color:var(--sel-ink)!important;border-color:var(--sel-bg)!important}'
+      + 'html[data-theme]:not(#a):not(#b):not(#c) :is(.seg button[aria-pressed="true"],nav button[aria-current="page"]) :is(svg,span,small){color:inherit!important}';
+  }
+  function choose(c) {
+    color = valid(c) ? c : '';
+    try { color ? localStorage.setItem(KEY, color) : localStorage.removeItem(KEY); } catch (_) {}
+    paint();
+    document.querySelectorAll('#acPick [data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c.toLowerCase() === color.toLowerCase())));
+  }
+  function open() {
+    if (document.getElementById('acPick')) return;
+    const box = document.createElement('div'); box.id = 'acPick';
+    box.innerHTML = '<div role="dialog" aria-label="App colour"><h2>App colour</h2><div class="sw">' + SW.map(c => '<button type="button" data-c="' + c + '" aria-label="Colour ' + c + '" style="background:' + c + '"></button>').join('') + '<label aria-label="Custom colour"><input type="color" value="' + (color || '#3B82F6') + '"></label></div><div class="row"><button type="button" data-k="reset">Theme default</button><button type="button" data-k="done">Done</button></div></div>';
+    box.addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('button');
+      if (e.target === box || (b && b.dataset.k === 'done')) box.remove();
+      else if (b && b.dataset.k === 'reset') choose('');
+      else if (b && b.dataset.c) choose(b.dataset.c);
+    });
+    box.querySelector('input').addEventListener('input', e => choose(e.target.value));
+    document.body.appendChild(box); choose(color);
+  }
+  logo.setAttribute('role', 'button'); logo.setAttribute('tabindex', '0'); logo.setAttribute('aria-label', 'Change app colour');
+  logo.addEventListener('click', e => { e.stopPropagation(); open(); });
+  logo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-vt', 'data-color-mode'] });
+  paint();
+})();
+</script>
 </body>
 </html>

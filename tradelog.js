@@ -162,7 +162,7 @@ function legendHtml(D){
   for(var i=0;i<6;i++)segs+='<i style="background:color-mix(in srgb,var(--loss) '+(100-i*20)+'%,var(--win))"></i>';
   return '<div class="tl-leg"><div class="sc">'+segs+'<span class="mk" style="left:'+wp+'%"></span></div>'+
     '<div class="tk"><span>Losses</span><span>17%</span><span>33%</span><span>50%</span><span>67%</span><span>83%</span><span>Wins</span></div>'+
-    '<div class="cap">Wins <em class="win">'+cm(gp)+'</em> '+wp+'% &nbsp;·&nbsp; <em class="loss">'+cm(-gl)+'</em> '+(100-wp)+'% Losses</div></div>';
+    '<div class="cap">Gross profit <em class="win">'+cm(gp)+'</em> '+wp+'% &nbsp;·&nbsp; <em class="loss">'+cm(-gl)+'</em> '+(100-wp)+'% Gross loss</div></div>';
 }
 function heatBody(D){
   var host=document.getElementById('tlPage'),W=Math.round(((host&&host.clientWidth)||(window.innerWidth-32))||360);
@@ -229,8 +229,8 @@ function dailyHtml(D){
 function splitHtml(D){
   var s=stats(D),gp=s.gw,gl=sum(D.filter(function(t){return t.pnl<0}).map(function(t){return t.pnl}));
   var tot=gp+Math.abs(gl),wp=tot?Math.round(gp/tot*100):50;
-  return '<div class="tl-ls" role="img" aria-label="Wins '+wp+'%, losses '+(100-wp)+'%"><i style="width:'+wp+'%"></i><b></b></div>'+
-    '<div class="tl-lsr"><span>Wins <em class="win">'+cm(gp)+'</em> '+wp+'%</span><span>'+(100-wp)+'% <em class="loss">'+cm(gl)+'</em> Losses</span></div>';
+  return '<div class="tl-ls" role="img" aria-label="Gross profit '+wp+'%, gross loss '+(100-wp)+'%"><i style="width:'+wp+'%"></i><b></b></div>'+
+    '<div class="tl-lsr"><span>Gross profit <em class="win">'+cm(gp)+'</em> '+wp+'%</span><span>'+(100-wp)+'% <em class="loss">'+cm(gl)+'</em> Gross loss</span></div>';
 }
 
 function enhance(){
