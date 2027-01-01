@@ -1,5 +1,5 @@
 /* Service worker — offline app-shell cache (GitHub Pages safe, relative paths) */
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE = 'app-shell-' + VERSION;
 
 const SHELL = [
@@ -9,6 +9,7 @@ const SHELL = [
   'fonts.css',
   'boot.js',
   'app.js',
+  'fonts-extra.js',
   'extras.js',
   'tradelog.js',
   'ui-fx.js',
@@ -33,7 +34,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'extra-fonts').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

@@ -1083,10 +1083,9 @@ async function clearAll() {
 const SESS = ['Asia', 'London', 'New York'];
 const SET = { unit: '$', goal: null, balance: null, name: '', hide: false, cardRatio: '43', cardRound: 's', cardStyle: 'term', font: 'figtree', dashRange: '90', maxLoss: null };
 try { const v = JSON.parse(localStorage.getItem('pnl-settings') || 'null'); if (v && typeof v === 'object') Object.assign(SET, v); } catch (e) {}
-SET.font = 'figtree';   /* Figtree is the only font now (old saved Urbanist / IBM Plex Mono choices move to it) */
 function saveSet() { try { localStorage.setItem('pnl-settings', JSON.stringify(SET)); } catch (e) { console.warn('settings not saved', e); } }
-const FONT_IDS = ['figtree'];
-const FONT_FACE = { figtree: 'Figtree' };
+const FONT_IDS = ['figtree', 'spacegrotesk', 'chakrapetch', 'jura'];
+const FONT_FACE = { figtree: 'Figtree', spacegrotesk: 'Space Grotesk', chakrapetch: 'Chakra Petch', jura: 'Jura' };
 function applyFont() {
     if (FONT_IDS.indexOf(SET.font) < 0) SET.font = 'figtree';
   document.documentElement.setAttribute('data-font', SET.font);
@@ -2178,6 +2177,9 @@ const contrastHex = (a, b) => { const x = lumHex(a), y = lumHex(b); return (Math
 const hexRgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)).join(','); };
 const SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 const CARD_FONTS = {
+  spacegrotesk: { fam: '"Space Grotesk",' + SANS, w: '600 ' },
+  chakrapetch: { fam: '"Chakra Petch",' + SANS, w: '600 ' },
+  jura: { fam: '"Jura",' + SANS, w: '600 ' },
   figtree: { fam: '"Figtree",' + SANS, w: '600 ' }
 };
 const CARD_SIZES = { '11': [1080, 1080], '43': [1440, 1080], '21': [1440, 720] };

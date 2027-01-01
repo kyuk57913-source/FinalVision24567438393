@@ -1419,3 +1419,7 @@ html[data-theme="vision"] main {
 
 /* header stays a solid bar stuck to the top while scrolling */
 html.v1-scrolled[data-theme="vision"][data-theme="vision"][data-vt] header.site{top:0!important;background:var(--bg)!important;border-color:transparent!important;pointer-events:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+html:root[data-font="spacegrotesk"]:not(#a):not(#b){--serif:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:var(--serif)}
+html:root[data-font="chakrapetch"]:not(#a):not(#b){--serif:"Chakra Petch",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:var(--serif)}
+html:root[data-font="jura"]:not(#a):not(#b){--serif:"Jura",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:var(--serif)}
